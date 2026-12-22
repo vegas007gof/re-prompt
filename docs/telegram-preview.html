@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Re:Prompt — пример диалога</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1117;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #e8eef4;
+      display: flex;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .app {
+      width: 860px;
+      background: #0e1621;
+      border: 1px solid #1d2d3d;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      border-bottom: 1px solid #1b2a39;
+      background: #101b27;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2a7ee0, #7d4fff);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -1px;
+    }
+    .title { font-size: 18px; font-weight: 700; }
+    .subtitle { font-size: 12px; color: #7d96ad; margin-top: 2px; }
+    .chat {
+      padding: 22px 26px 18px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(42, 126, 224, 0.12), transparent 34%),
+        radial-gradient(circle at 90% 40%, rgba(125, 79, 255, 0.08), transparent 30%);
+    }
+    .row { display: flex; gap: 12px; margin-bottom: 18px; }
+    .row.user { justify-content: flex-end; }
+    .photo {
+      border-radius: 18px 18px 4px 18px;
+      overflow: hidden;
+      width: 340px;
+      background: #1c2a39;
+      border: 1px solid #2b4055;
+    }
+    .photo img { display: block; width: 100%; height: 310px; object-fit: cover; }
+    .bubble {
+      max-width: 700px;
+      background: #182533;
+      border: 1px solid #24384b;
+      border-radius: 18px 18px 18px 4px;
+      padding: 16px 18px 14px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .bot .avatar { flex: 0 0 42px; }
+    .bubble b { color: #ffffff; }
+    .bubble i { color: #a8c0d6; }
+    .bullets { margin: 8px 0 14px; color: #d8e6f2; }
+    .bullets div { margin-bottom: 3px; }
+    pre {
+      margin: 10px 0 8px;
+      padding: 14px;
+      background: #0d1721;
+      border: 1px solid #23384a;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d9f0e7;
+    }
+    .hint { font-size: 13px; color: #8ca6bd; margin-top: 8px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      background: #233b52;
+      border: 1px solid #315574;
+      color: #b9d9ff;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn.active { color: #ffffff; border-color: #4c8ee6; background: #2b5384; }
+    .inputbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 22px 20px;
+      padding: 13px 16px;
+      background: #14202c;
+      border: 1px solid #24384b;
+      border-radius: 14px;
+      color: #6f879c;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="avatar">R:</div>
+      <div>
+        <div class="title">Re:Prompt</div>
+        <div class="subtitle">bot · превращает референс в промпт</div>
+      </div>
+    </div>
+
+    <div class="chat">
+      <div class="row user">
+        <div class="photo">
+          <img src="reference-mug.jpg" alt="Фото-референс: кружка на столе у окна">
+        </div>
+      </div>
+
+      <div class="row bot">
+        <div class="avatar">R:</div>
+        <div class="bubble">
+          <b>Что я увидел</b><br>
+          <i>Белая керамическая кружка на деревянном столе у окна. Мягкий утренний свет, тёплые нейтральные тона.</i>
+          <div class="bullets">
+            <div>• Белая матовая кружка в центре кадра</div>
+            <div>• Деревянный стол и размытое окно на фоне</div>
+            <div>• Мягкий боковой свет слева</div>
+            <div>• Крупный план, малая глубина резкости</div>
+            <div>• Спокойная минималистичная атмосфера</div>
+          </div>
+          <b>Промпт для Midjourney</b>
+          <pre>white ceramic mug on a rustic wooden table beside a window, soft morning side light, shallow depth of field, 50mm lens, cozy minimalist cafe, warm neutral palette, photorealistic editorial product photography --ar 1:1 --style raw</pre>
+          <div class="hint"><i>Формат: 1:1. Параметры --ar и --style raw можно менять.</i></div>
+          <div class="hint"><i>Переключи модель кнопкой ниже — промпт изменится.</i></div>
+          <div class="buttons">
+            <div class="btn active">✓ Midjourney</div>
+            <div class="btn">Flux / SDXL</div>
+            <div class="btn">Kling / Runway</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inputbar">Сообщение</div>
+  </div>
+</body>
+</html>
