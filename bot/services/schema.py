@@ -50,7 +50,7 @@ class PromptBundle(BaseModel):
                 items.append(text)
         if not items:
             raise ValueError("what_i_saw is empty")
-        return items[:4]
+        return items[:5]
 
     @field_validator("midjourney", "flux", "kling")
     @classmethod

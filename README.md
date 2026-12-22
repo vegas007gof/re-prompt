@@ -1,5 +1,7 @@
 # Re:Prompt
 
+[![tests](https://github.com/vegas007gof/re-prompt/actions/workflows/tests.yml/badge.svg)](https://github.com/vegas007gof/re-prompt/actions/workflows/tests.yml)
+
 Telegram-бот, который превращает фото-референс в промпт для Midjourney, Flux/SDXL и Kling/Runway.
 
 ![Пример диалога](docs/telegram-preview.png)

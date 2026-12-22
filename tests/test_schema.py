@@ -40,7 +40,7 @@ def test_long_fields_are_clipped_and_list_is_trimmed() -> None:
     payload["what_i_saw"] = [f"item {i} " + "x" * 300 for i in range(8)]
     payload["midjourney"] = "word " * 400
     bundle = parse_prompt_bundle(json.dumps(payload))
-    assert len(bundle.what_i_saw) == 4
+    assert len(bundle.what_i_saw) == 5
     assert all(len(item) <= 160 for item in bundle.what_i_saw)
     assert len(bundle.midjourney) <= 901
 

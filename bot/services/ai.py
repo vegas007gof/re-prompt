@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 from bot.config import Settings
 
@@ -16,7 +16,7 @@ SYSTEM_PROMPT = "\n".join(
         "",
         "{",
         '  "summary_ru": "1-2 sentences in Russian describing the frame",',
-        '  "what_i_saw": ["3-4 short phrases in Russian about subject, composition, '
+        '  "what_i_saw": ["3-5 short phrases in Russian about subject, composition, '
         'light, camera, style"],',
         '  "midjourney": "English Midjourney prompt",',
         '  "flux": "English Flux/SDXL prompt",',
@@ -60,13 +60,13 @@ class GeminiProvider:
     name = "gemini"
     is_demo = False
 
-    def __init__(self, api_key: str, model: str) -> None:
+    def __init__(self, api_key: str, model: str, client: Any | None = None) -> None:
         from google import genai
         from google.genai import types
 
         self.model = model
         self._types = types
-        self._client = genai.Client(api_key=api_key)
+        self._client = client if client is not None else genai.Client(api_key=api_key)
         self._config = types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
             response_mime_type="application/json",
