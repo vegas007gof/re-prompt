@@ -63,6 +63,28 @@ def bot_dispatcher() -> Dispatcher:
     return dispatcher
 
 
+async def test_start_and_help(bot_user, bot_chat, tmp_path: Path) -> None:
+    async with Database(tmp_path / "bot.sqlite3") as db:
+        settings = make_settings()
+        service = PromptService(MockProvider())
+
+        await bot_user.send(
+            "/start",
+            db=db,
+            settings=settings,
+            service=service,
+        )
+        start = bot_chat.messages[-1]
+        assert start.text is not None
+        assert "Пришли фото-референс" in start.text
+        assert start.reply_markup is not None
+
+        await bot_user.send("/help", settings=settings, service=service)
+        help_message = bot_chat.messages[-1]
+        assert help_message.text is not None
+        assert "Как это работает" in help_message.text
+
+
 async def test_photo_then_switch_model_and_history(
     bot_user,
     bot_chat,
